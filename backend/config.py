@@ -17,8 +17,8 @@ load_dotenv(CURRENT_DIR / ".env")
 load_dotenv(PARENT_DIR / ".env")
 
 # Gemini & Model Settings
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-LLM_MODEL = os.getenv("LLM_MODEL", "gemini-flash-lite-latest")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY_1") or ""
+LLM_MODEL = os.getenv("LLM_MODEL") or os.getenv("DEFAULT_GEMINI_MODEL") or "gemini-flash-lite-latest"
 
 _gemini_client = None
 def get_gemini_client():

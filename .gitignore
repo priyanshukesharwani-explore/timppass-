@@ -20,3 +20,5 @@ meet_bot_profile/
 .DS_Store
 Thumbs.db
 .agents/
+ppt/
+agents/

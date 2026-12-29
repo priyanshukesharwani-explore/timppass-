@@ -634,21 +634,7 @@
   50% { height: 15px; }
 }
 
-/* Sidebar & mobile Vocal AI slots */
-#fixed-controls #fixedVoiceBtnDiv:hover p {
-  visibility: visible;
-  opacity: 1;
-  transform: translate(14px, -50%);
-}
-
-#fixed-controls #fixedVoiceBtn svg {
-  transition: transform 0.2s ease;
-}
-
-#fixed-controls #fixedVoiceBtn:hover svg {
-  transform: scale(1.12);
-}
-
+/* Mobile Vocal AI slot */
 #mobile-fixed-footer .footer-bar a#mobileVoiceBtn {
   display: flex;
   flex-direction: column;

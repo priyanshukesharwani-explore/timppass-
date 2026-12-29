@@ -54,6 +54,7 @@
       .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
       .replace(/https?:\/\/\S+/g, "")
       .replace(/[#*_`>~]/g, "")
+      .replace(/\bsistec\b/gi, "Sistek")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -361,13 +362,11 @@
       if (e.key === "Escape" && card.classList.contains("open")) closeCard();
     });
     document.addEventListener("click", (e) => {
-      const fixedVoice = document.getElementById("fixedVoiceBtn");
       const mobileVoice = document.getElementById("mobileVoiceBtn");
       if (
         card.classList.contains("open") &&
         !card.contains(e.target) &&
         !collapsedBar.contains(e.target) &&
-        !fixedVoice?.contains(e.target) &&
         !mobileVoice?.contains(e.target)
       ) {
         closeCard();
@@ -391,7 +390,7 @@
     voiceBtn.addEventListener("click", toggleVoice);
     voiceStopBtn.addEventListener("click", stopAllVoice);
 
-    // Wire old sidebar/mobile mail slots to Vocal AI
+    // Wire mobile Vocal AI button
     const launchVocalFromOutside = (e) => {
       e.preventDefault();
       if (card.classList.contains("open") && (isListening || isSpeaking)) {
@@ -400,7 +399,6 @@
         openCard(true);
       }
     };
-    document.getElementById("fixedVoiceBtn")?.addEventListener("click", launchVocalFromOutside);
     document.getElementById("mobileVoiceBtn")?.addEventListener("click", launchVocalFromOutside);
 
     miniInput.addEventListener("input", () => {
